@@ -55,7 +55,7 @@ const InterviewCard = (props: InterviewCardProps) => {
                     
                     <Button className="btn-primary" >
                         <Link href={feadback 
-                        ? `/interview/${props.id}/feedback`
+                                     ? `/interview/${props.id}/feedback`
                                     : `/interview/${props.id}`}>
                         {feadback ? 'Check Feedback' : 'View Interview'}
                         </Link>

@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
 import {vapi} from '@/lib/vapi.sdk';
+import { interviewer } from '@/constants'
 
 interface AgentProps {
   userName: string;
@@ -25,7 +26,7 @@ interface SavedMessage {
   content: string;
 }
 
-const Agent = ({ userName, userId, type }: AgentProps) => {
+const Agent = ({ userName, userId, type, questions, interviewId }: AgentProps) => {
 
   const router = useRouter();
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -74,23 +75,57 @@ const Agent = ({ userName, userId, type }: AgentProps) => {
     
   }, []);
 
+  const handleGenerateFeedback = async (messages: SavedMessage[]) => {
+    
+    
+  }
+
   useEffect(() => {
-    if (callStatus === CallStatus.FINISHED) router.push('/')
-      vapi.start();
+    if(callStatus === CallStatus.FINISHED) {
+      if (type === 'generate') {
+        router.push('/');
+      }else {
+        handleGenerateFeedback(messages);
+      }
+    }
+    
     
   }, [messages, callStatus, type, userId]);
 
   const handleCall = async () => {
       setCallStatus(CallStatus.CONNECTING);
-      await vapi.start(process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!, {
 
-        variableValues: {
-          username: userName,
-          userid: userId,
+      if(type === 'generate') {
+        await vapi.start(process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID!, {
+  
+          variableValues: {
+            username: userName,
+            userid: userId,
+            
+          }
+  
+        });
+      } else{
+        let formattedQuestions = '';
+
+          if(questions) {
+            formattedQuestions = questions.map((question) => `- ${question}`).join('\n');
+          }
+
+          await vapi.start(interviewer, {
+  
+          variableValues: {
+            questions: formattedQuestions,
+            username: userName,
+            userid: userId,
           
-        }
+            interviewId: interviewId,
+            
+          }
+  
+        });
+      }
 
-      });
       
   }
   const handleDisconect = async () => {

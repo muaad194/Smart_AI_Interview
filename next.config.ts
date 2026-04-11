@@ -14,6 +14,11 @@ const nextConfig = {
         hostname: "cdn.jsdelivr.net",
         pathname: "/gh/devicons/devicon/icons/**",
       },
+      {
+        protocol: "https",
+        hostname: "firebasestorage.googleapis.com",
+        pathname: "/**",
+      },
     ],
   },
 };

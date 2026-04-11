@@ -2,6 +2,7 @@ import { ReactNode } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { BrainCircuit, UserCircle } from 'lucide-react'
+import LogoutButton from '@/components/ui/LogoutButton'
 import { getCurrentUser } from '@/lib/actions/auth.action'
 import { redirect } from 'next/navigation'
 
@@ -24,6 +25,7 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
                             <UserCircle size={40} className="text-primary-200" />
                         )}
                     </Link>
+                    <LogoutButton />
                 </div>
             </nav>
             {children}

@@ -99,7 +99,7 @@ const AuthForm = ({ type }: { type: FormType }) => {
                     <BrainCircuit size={40} className="text-gold-200" />
                     <h1 className="text-2xl font-bold">Smart AI Interview Coach</h1>
                 </Link>
-                <h3>practice with AI</h3>
+                <h3 className="text-xl font-semibold text-center">{isSignIn ? 'Sign In' : 'Sign Up'}</h3>
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className=" w-full space-y-6 mt-4 form">
 

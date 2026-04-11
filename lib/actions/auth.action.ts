@@ -167,3 +167,9 @@ export async function uploadProfileImage(formData: FormData) {
     }
 }
 
+export async function signOut() {
+    const cookieStore = await cookies();
+    cookieStore.delete('session');
+    return { success: true };
+}
+

@@ -168,7 +168,7 @@ const Agent = ({ userName, userId, userImageUrl, type, questions, interviewId }:
       <div className="call-view">
         <div className="card-interviewer">
           <div className="avatar">
-            <BrainCircuit size={80} className="text-primary-foreground" />
+            <BrainCircuit size={80} className="text-gold-200" />
             {isSpeaking && <span className="animate-speak" />}
           </div>
           <h3>AI Interviewer</h3>

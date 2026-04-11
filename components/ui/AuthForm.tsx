@@ -96,7 +96,7 @@ const AuthForm = ({ type }: { type: FormType }) => {
 
             <div className="flex flex-col gap-6 card py-14 px-10">
                 <Link href="/" className="flex flex-row items-center gap-2 mb-10 w-full justify-center">
-                    <BrainCircuit size={40} className="text-primary-200" />
+                    <BrainCircuit size={40} className="text-gold-200" />
                     <h1 className="text-2xl font-bold">Smart AI Interview Coach</h1>
                 </Link>
                 <h3>practice with AI</h3>

@@ -24,9 +24,9 @@ export default function RootLayout({
   return (
     <html
       lang="en" className={cn("dark", "font-sans", geist.variable)}
-
+      suppressHydrationWarning
     >
-      <body className={`${monaSans.variable} h-full antialiased pattern`}>
+      <body className={`${monaSans.variable} h-full antialiased pattern`} suppressHydrationWarning>
         {children}
         <Toaster />
         </body>

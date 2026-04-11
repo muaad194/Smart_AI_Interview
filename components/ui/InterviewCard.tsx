@@ -5,6 +5,7 @@ import { getRandomInterviewCover } from '@/lib/utils'
 import { Button } from './button'
 import Link from 'next/link'
 import DisplayTechIcon from './DisplayTechIcon'
+import { getFeedbackByInterviewId } from '@/lib/actions/general.action'
 
 export interface InterviewCardProps {
     id: string;
@@ -18,9 +19,11 @@ export interface InterviewCardProps {
     finalized: boolean;
 }
 
-const InterviewCard = (props: InterviewCardProps) => {
-    const feadback = null as Feedback | null;
-    const normalizedType = /mix/gi.test(props.type) ? 'Mixed' : props.type;
+const InterviewCard = async (props: InterviewCardProps) => {
+    const feadback = props.userId && props.id 
+    ? await getFeedbackByInterviewId({interviewId: props.id, userId: props.userId}) 
+    : null;
+    const normalizedType = !props.type ? 'Mixed' : /mix/gi.test(props.type) ? 'Mixed' : props.type;
     const formattedDate = dayjs(feadback?.createdAt || props.createdAt || Date.now()).format('MMM D, YYYY');
 
     return (

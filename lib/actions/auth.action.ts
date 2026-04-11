@@ -1,5 +1,5 @@
 'use server'
-import { db, auth } from "@/firebase/admin";
+import { db, auth, storage } from "@/firebase/admin";
 import { cookies } from "next/headers";
 
 const ONE_WEEK = 60 * 60 * 24 * 7;
@@ -119,5 +119,51 @@ export async function getCurrentUser() {
 export async function isAuthenticated() {
     const user = await getCurrentUser();
     return !!user;
+}
+
+export async function updateUserProfile(params: { userId: string, name?: string, imageUrl?: string }) {
+    try {
+        const updateData: any = {};
+        if (params.name) updateData.name = params.name;
+        if (params.imageUrl) updateData.imageUrl = params.imageUrl;
+        
+        await db.collection('users').doc(params.userId).update(updateData);
+        return { success: true, message: 'Profile updated successfully' };
+    } catch (e) {
+        console.error('Error updating profile', e);
+        return { success: false, message: 'Failed to update profile' };
+    }
+}
+
+export async function uploadProfileImage(formData: FormData) {
+    try {
+        const file = formData.get("file") as File;
+        const userId = formData.get("userId") as string;
+        
+        if (!file || !userId) {
+            return { success: false, message: "Missing file or user ID" };
+        }
+
+        const buffer = Buffer.from(await file.arrayBuffer());
+        const bucket = storage.bucket();
+        const fileExtension = file.name.split('.').pop();
+        const fileName = `avatars/${userId}_${Date.now()}.${fileExtension}`;
+        const fileRef = bucket.file(fileName);
+
+        await fileRef.save(buffer, {
+            metadata: { contentType: file.type }
+        });
+
+        // Generate a persistent signed URL instead of forcing makePublic() which is blocked by modern GCP buckets
+        const [publicUrl] = await fileRef.getSignedUrl({
+            action: 'read',
+            expires: '01-01-2100'
+        });
+        
+        return { success: true, url: publicUrl };
+    } catch (e) {
+        console.error("Error uploading profile image:", e);
+        return { success: false, message: "Failed to upload image" };
+    }
 }
 

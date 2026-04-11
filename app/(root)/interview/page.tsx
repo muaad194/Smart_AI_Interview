@@ -12,7 +12,12 @@ const InterviewPage = async () => {
     <>
       <h3>interview Genration</h3>
 
-      <Agent userName={user.name} userId={user.id} type="generate" />
+      <Agent 
+        userName={user.name!} 
+        userId={user.id!}
+        userImageUrl={user.imageUrl}
+        type="generate" 
+      />
     </>
   )
 }

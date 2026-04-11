@@ -1,9 +1,8 @@
-
 "use client"
 
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
-import Image from "next/image"
+import { BrainCircuit } from "lucide-react"
 import Link from "next/link"
 import { z } from "zod"
 
@@ -96,10 +95,10 @@ const AuthForm = ({ type }: { type: FormType }) => {
         <div className="card-border lg:min-w-[566px]">
 
             <div className="flex flex-col gap-6 card py-14 px-10">
-                <div className="flex flex-row gap-2 justify-center">
-                    <Image src="/logo.svg" alt="Logo" width={40} height={40} />
+                <Link href="/" className="flex flex-row items-center gap-2 mb-10 w-full justify-center">
+                    <BrainCircuit size={40} className="text-primary-200" />
                     <h1 className="text-2xl font-bold">Smart AI Interview Coach</h1>
-                </div>
+                </Link>
                 <h3>practice with AI</h3>
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className=" w-full space-y-6 mt-4 form">

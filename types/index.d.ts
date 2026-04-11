@@ -10,6 +10,8 @@ interface Feedback {
   strengths: string[];
   areasForImprovement: string[];
   finalAssessment: string;
+  vocalTone?: string;
+  confidenceScore?: number;
   createdAt: string;
 }
 
@@ -30,12 +32,15 @@ interface CreateFeedbackParams {
   userId: string;
   transcript: { role: string; content: string }[];
   feedbackId?: string;
+  vocalTone?: string;
+  confidenceScore?: number;
 }
 
 interface User {
   name: string;
   email: string;
   id: string;
+  imageUrl?: string;
 }
 
 interface InterviewCardProps {

@@ -31,8 +31,13 @@ const Page = async () => {
             <Link href="/interview"> Start an Interview</Link>
           </Button>
         </div>
-        <Image src="/robot.png" alt="robo-dude" width={400} height={400} className='max-sm:hidden' />
-
+      <Image 
+        src="/hero_ai_avatar1.png" 
+        alt="robo-dude" 
+        width={400} 
+        height={400} 
+        className='max-sm:hidden object-contain drop-shadow-[0_0_25px_rgba(168,85,247,0.5)] hover:scale-105 transition-transform duration-500' 
+      />
       </section>
 
       <section className="flex flex-col gap-6 mt-8">

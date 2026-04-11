@@ -178,7 +178,7 @@ const Agent = ({ userName, userId, userImageUrl, type, questions, interviewId }:
             {userImageUrl ? (
               <Image src={userImageUrl} alt="user avatar" width={200} height={200} className="rounded-full object-cover w-[200px] h-[200px]" />
             ) : (
-              <Image src="/user-avatar.png" alt="default avatar" width={200} height={200} className="rounded-full object-cover w-[200px] h-[200px]" />
+              <Image src="/user-avatar.svg" alt="default avatar" width={200} height={200} className="rounded-full object-cover w-[200px] h-[200px]" />
             )}
             <h3>{userName}</h3>
           </div>

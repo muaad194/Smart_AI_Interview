@@ -7,10 +7,10 @@ import { Label } from "./label"
 import { UserCircle, UploadCloud, Loader2, Save } from "lucide-react"
 import Image from "next/image"
 import { toast } from "sonner"
-import { auth } from "@/firebase/client"
-import { ref } from "firebase/storage"
+import { auth, storage } from "@/firebase/client"
+import { ref, uploadBytes, getDownloadURL } from "firebase/storage"
 import { updatePassword } from "firebase/auth"
-import { updateUserProfile, uploadProfileImage } from "@/lib/actions/auth.action"
+import { updateUserProfile } from "@/lib/actions/auth.action"
 import { useRouter } from "next/navigation"
 
 export default function ProfileForm({ user }: { user: any }) {
@@ -39,15 +39,13 @@ export default function ProfileForm({ user }: { user: any }) {
 
             // 1. Upload new image if provided
             if (imageFile) {
-                const formData = new FormData();
-                formData.append("file", imageFile);
-                formData.append("userId", user.id);
-
-                const uploadRes = await uploadProfileImage(formData);
-                if (uploadRes.success && uploadRes.url) {
-                    finalImageUrl = uploadRes.url;
-                } else {
-                    toast.error(uploadRes.message || "Image upload failed");
+                try {
+                    const storageRef = ref(storage, `avatars/${user.id}_${Date.now()}`);
+                    const uploadResult = await uploadBytes(storageRef, imageFile);
+                    finalImageUrl = await getDownloadURL(uploadResult.ref);
+                } catch (err: any) {
+                    console.error("Storage Error:", err);
+                    toast.error(`Storage Error: ${err.message}. Check your Firebase Storage Rules!`);
                     setLoading(false);
                     return;
                 }

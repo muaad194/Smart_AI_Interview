@@ -12,9 +12,11 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
     return (
         <div className="root-layout">
             <nav className="flex justify-between items-center w-full max-w-[1240px] mx-auto py-4">
-                <Link href="/" className="flex items-center gap-2">
-                    <BrainCircuit size={40} className="text-gold-200" />
-                    <h2 className="text-primary-100 font-bold" >Smart AI Interview Coach</h2>
+                <Link href="/" className="flex items-center gap-1.5 shrink-0">
+                    <BrainCircuit className="text-gold-200 size-7 sm:size-10" />
+                    <h2 className="text-primary-100 font-bold text-sm sm:text-2xl tracking-tight" >
+                        Smart AI Interview Coach
+                    </h2>
                 </Link>
                 <div className="flex items-center gap-4">
                     <Link href="/profile" className="flex items-center gap-2 hover:opacity-80 transition-opacity">

@@ -4,7 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 
 const monaSans = Mona_Sans({
   variable: "--font-mona-sans",
@@ -14,6 +14,9 @@ const monaSans = Mona_Sans({
 export const metadata: Metadata = {
   title: "Smart AI Interview Coach",
   description: "An AI-powered platform designed to train and prepare students for personal and professional interviews through interactive, real-time feedback.",
+  icons: {
+    icon: "/logo_orange.svg",
+  },
 };
 
 export default function RootLayout({
@@ -29,7 +32,7 @@ export default function RootLayout({
       <body className={`${monaSans.variable} h-full antialiased pattern`} suppressHydrationWarning>
         {children}
         <Toaster />
-        </body>
+      </body>
     </html>
   );
 }

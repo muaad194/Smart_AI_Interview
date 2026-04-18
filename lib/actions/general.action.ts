@@ -117,9 +117,22 @@ export async function createFeedback(params: CreateFeedbackParams) {
 
     console.log("Saving to Firestore collection 'feedback'...");
 
-    const feedbackRef = feedbackId 
-      ? db.collection("feedback").doc(feedbackId) 
-      : db.collection("feedback").doc();
+    let feedbackRef;
+    if (feedbackId) {
+      feedbackRef = db.collection("feedback").doc(feedbackId);
+    } else {
+      const existingQuery = await db.collection("feedback")
+        .where("interviewId", "==", interviewId)
+        .where("userId", "==", userId)
+        .limit(1)
+        .get();
+        
+      if (!existingQuery.empty) {
+        feedbackRef = db.collection("feedback").doc(existingQuery.docs[0].id);
+      } else {
+        feedbackRef = db.collection("feedback").doc();
+      }
+    }
 
 
      await feedbackRef.set(feedback);

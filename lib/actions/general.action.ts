@@ -13,10 +13,34 @@ export async function getInterviewsByUserId(userId: string): Promise<Interview[]
     .orderBy('createdAt', 'desc')
     .get();
 
-    return interviews.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data(),
-    })) as Interview[];
+    const feedbacks = await db.collection('feedback')
+    .where('userId', '==', userId)
+    .get();
+
+    const takenInterviewIds = feedbacks.docs.map(doc => doc.data().interviewId);
+    const createdInterviewIds = new Set(interviews.docs.map(doc => doc.id));
+    const toFetchIds = [...new Set(takenInterviewIds)].filter(id => !createdInterviewIds.has(id));
+
+    let takenInterviews: any[] = [];
+    if (toFetchIds.length > 0) {
+        const interviewDocs = await Promise.all(toFetchIds.map(id => db.collection('interviews').doc(id).get()));
+        takenInterviews = interviewDocs.filter(doc => doc.exists).map(doc => ({
+            id: doc.id,
+            ...doc.data(),
+        }));
+    }
+
+    const allInterviews = [
+        ...interviews.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data(),
+        })),
+        ...takenInterviews
+    ];
+
+    allInterviews.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+    return allInterviews as Interview[];
 
 }
 

@@ -6,6 +6,7 @@ import InterviewCard from '@/components/ui/InterviewCard'
 import { getCurrentUser } from '@/lib/actions/auth.action'
 import { getInterviewsByUserId, getLatestInterviews } from '@/lib/actions/general.action'
 
+export const dynamic = 'force-dynamic';
 
 const Page = async () => {
 
@@ -47,7 +48,7 @@ const Page = async () => {
           {
           hasPastInterviews ? (
             userInterviews?.map((interview) => (
-              <InterviewCard key={interview.id} {...interview} />
+              <InterviewCard key={interview.id} {...interview} currentUserAvatar={user?.imageUrl} currentUserId={user?.id} />
 
             ))
           ) : (
@@ -64,7 +65,7 @@ const Page = async () => {
           {
           hasUpcomingInterviews ? (
             latestInterviews?.map((interview) => (
-              <InterviewCard key={interview.id} {...interview} />
+              <InterviewCard key={interview.id} {...interview} currentUserAvatar={user?.imageUrl} currentUserId={user?.id} hideRetakenBadge={true} />
 
             ))
           ) : (
